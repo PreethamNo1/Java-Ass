@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.securevault.network.TransferIntegrationTest" time="0.634" tests="5" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Laddoo\target\test-classes;C:\Laddoo\target\classes;C:\Users\vrind\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\vrind\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\vrind\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\vrind\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\vrind\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\vrind\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\vrind\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\vrind\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Asia/Calcutta"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="IN"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin"/>
+    <property name="sun.java.command" value="C:\Users\vrind\AppData\Local\Temp\surefire9559579103139355506\surefirebooter-20261209215926279_3.jar C:\Users\vrind\AppData\Local\Temp\surefire9559579103139355506 2026-12-09T21-59-26_037-jvmRun1 surefire-20261209215926279_1tmp surefire_0-20261209215926279_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Laddoo\target\test-classes;C:\Laddoo\target\classes;C:\Users\vrind\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\vrind\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\vrind\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\vrind\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\vrind\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\vrind\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\vrind\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\vrind\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\vrind"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Laddoo"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\vrind\AppData\Local\Temp\surefire9559579103139355506\surefirebooter-20261209215926279_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.21.1+2"/>
+    <property name="user.name" value="vrind"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="Cp1252"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-17.0.21.1+2"/>
+    <property name="localRepository" value="C:\Users\vrind\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\vrind\AppData\Local\Temp\"/>
+    <property name="java.version" value="17.0.21.1"/>
+    <property name="user.dir" value="C:\Laddoo"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin;C:\Users\vrind\tools\apache-maven-3.9.9\bin;C:/Users/vrind/.gemini/antigravity/bin;C:\app\vrind\product\21c\dbhomeXE\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Users\vrind\AppData\Local\Microsoft\WindowsApps;C:\Users\vrind\AppData\Local\Python\bin;C:\Users\vrind\AppData\Local\Kingsoft\WPS Office\12.1.0.27458\clitool;C:\Users\vrind\AppData\Local\GitHubCopilotCLI\;C:\Users\vrind\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\vrind\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\vrind\AppData\Local\Programs\Antigravity IDE\bin;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="17.0.21.1+2"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="61.0"/>
+  </properties>
+  <testcase name="tc02WrongDecryptionPassphraseDeletesOutputAndReportsError" classname="com.securevault.network.TransferIntegrationTest" time="0.152">
+    <system-err><![CDATA[[2026-12-09 21:59:33] [INFO] FileServer listening on port 51186 (PIN protection=true, saveDir=C:\Users\vrind\AppData\Local\Temp\junit10018244618633880743\received)
+[2026-12-09 21:59:33] [INFO] Preparing outbound transfer: secret_doc.txt (38 B) -> 127.0.0.1:51186
+[2026-12-09 21:59:33] [INFO] Access granted to peer /127.0.0.1:51187 (session PIN verified)
+[2026-12-09 21:59:33] [INFO] Incoming authenticated transfer from /127.0.0.1:51187: secret_doc.txt (38 B)
+[2026-12-09 21:59:33] [INFO] Cleaned up temporary/corrupted file: .secret_doc.txt.ebec5565.part
+[2026-12-09 21:59:33] [SEVERE] [SECURITY ALERT] Decryption failed (wrong passphrase or ciphertext tampered) for secret_doc.txt from /127.0.0.1:51187
+[2026-12-09 21:59:33] [WARNING] Receiver reported transfer failure: AEADBadTagException: Decryption failed (wrong passphrase or ciphertext tampered)
+[2026-12-09 21:59:33] [INFO] FileServer stopped.
+]]></system-err>
+  </testcase>
+  <testcase name="tc06NetworkInterruptionCleansUpPartialTempFile" classname="com.securevault.network.TransferIntegrationTest" time="0.091">
+    <system-err><![CDATA[[2026-12-09 21:59:33] [INFO] FileServer listening on port 51188 (PIN protection=true, saveDir=C:\Users\vrind\AppData\Local\Temp\junit6115481670196834028\received)
+[2026-12-09 21:59:33] [INFO] Preparing outbound transfer: disconnect_test.bin (256.00 KB) -> 127.0.0.1:51189
+[2026-12-09 21:59:33] [INFO] Access granted to peer /127.0.0.1:51191 (session PIN verified)
+[2026-12-09 21:59:33] [INFO] Incoming authenticated transfer from /127.0.0.1:51191: disconnect_test.bin (256.00 KB)
+[2026-12-09 21:59:33] [INFO] Cleaned up temporary/corrupted file: .disconnect_test.bin.6037cfeb.part
+[2026-12-09 21:59:33] [SEVERE] Network/IO error during transfer from /127.0.0.1:51191 (EOFException: Unexpected EOF during encrypted transfer at byte 0)
+[2026-12-09 21:59:33] [INFO] FileServer stopped.
+]]></system-err>
+  </testcase>
+  <testcase name="tc04InTransitTamperingIsDetectedAndFileDiscarded" classname="com.securevault.network.TransferIntegrationTest" time="0.088">
+    <system-err><![CDATA[[2026-12-09 21:59:33] [INFO] FileServer listening on port 51192 (PIN protection=true, saveDir=C:\Users\vrind\AppData\Local\Temp\junit13126118845004594580\received)
+[2026-12-09 21:59:33] [INFO] Preparing outbound transfer: integrity_test.bin (160.00 KB) -> 127.0.0.1:51193
+[2026-12-09 21:59:33] [INFO] Access granted to peer /127.0.0.1:51195 (session PIN verified)
+[2026-12-09 21:59:33] [INFO] Incoming authenticated transfer from /127.0.0.1:51195: integrity_test.bin (160.00 KB)
+[2026-12-09 21:59:33] [INFO] Cleaned up temporary/corrupted file: .integrity_test.bin.ae373376.part
+[2026-12-09 21:59:33] [SEVERE] [SECURITY ALERT] Decryption failed (wrong passphrase or ciphertext tampered) for integrity_test.bin from /127.0.0.1:51195
+[2026-12-09 21:59:33] [WARNING] Receiver reported transfer failure: AEADBadTagException: Decryption failed (wrong passphrase or ciphertext tampered)
+[2026-12-09 21:59:33] [INFO] FileServer stopped.
+]]></system-err>
+  </testcase>
+  <testcase name="tc03WrongSessionPinRejectsBeforeTransferBegins" classname="com.securevault.network.TransferIntegrationTest" time="0.044">
+    <system-err><![CDATA[[2026-12-09 21:59:34] [INFO] FileServer listening on port 51196 (PIN protection=true, saveDir=C:\Users\vrind\AppData\Local\Temp\junit10021933029089584195\received)
+[2026-12-09 21:59:34] [INFO] Preparing outbound transfer: blocked.txt (33 B) -> 127.0.0.1:51196
+[2026-12-09 21:59:34] [SEVERE] [SECURITY ALERT] Unauthorized transfer attempt rejected from /127.0.0.1:51197 (invalid session PIN; consecutive failures=1)
+[2026-12-09 21:59:34] [SEVERE] [SECURITY ALERT] Access denied by peer: Invalid session PIN
+[2026-12-09 21:59:34] [INFO] FileServer stopped.
+]]></system-err>
+  </testcase>
+  <testcase name="tc01StandardEncryptedTransferOverLoopback" classname="com.securevault.network.TransferIntegrationTest" time="0.228">
+    <system-err><![CDATA[[2026-12-09 21:59:34] [INFO] FileServer listening on port 51198 (PIN protection=true, saveDir=C:\Users\vrind\AppData\Local\Temp\junit8655620354132559015\received)
+[2026-12-09 21:59:34] [INFO] Preparing outbound transfer: sample_5mb.bin (5.00 MB) -> 127.0.0.1:51198
+[2026-12-09 21:59:34] [INFO] Access granted to peer /127.0.0.1:51199 (session PIN verified)
+[2026-12-09 21:59:34] [INFO] Incoming authenticated transfer from /127.0.0.1:51199: sample_5mb.bin (5.00 MB)
+[2026-12-09 21:59:34] [INFO] Saved verified file to C:\Users\vrind\AppData\Local\Temp\junit8655620354132559015\received\sample_5mb.bin [SHA-256=466e341729ff6d31e73ab7b2bb222db25816c59ddfae2712501c6ee9b3d8a787]
+[2026-12-09 21:59:34] [INFO] Transfer completed & verified by peer: sample_5mb.bin [SHA-256=466e341729ff6d31e73ab7b2bb222db25816c59ddfae2712501c6ee9b3d8a787]
+[2026-12-09 21:59:34] [INFO] FileServer stopped.
+]]></system-err>
+  </testcase>
+</testsuite>
