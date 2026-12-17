@@ -1,16 +1,14 @@
-package com.securevault;
-
-import com.securevault.ui.MainController;
+package com.securevault.client;
 
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 /**
- * Application entry point for SecureVault desktop client/server.
+ * Entry point for the SecureVault Swing desktop client.
  */
-public final class Main {
+public final class ClientMain {
 
-    private Main() {
+    private ClientMain() {
     }
 
     public static void main(String[] args) {
@@ -18,9 +16,8 @@ public final class Main {
             try {
                 UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
             } catch (Exception ignored) {
-                // Fall back to default Swing LookAndFeel
             }
-            new MainController().show();
+            new VaultFrame().setVisible(true);
         });
     }
 }

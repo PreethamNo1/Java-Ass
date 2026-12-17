@@ -1,0 +1,6 @@
+out/
+*.class
+sources.txt
+vault_server_data/
+.DS_Store
+Thumbs.db

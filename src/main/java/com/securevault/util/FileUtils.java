@@ -1,148 +1,80 @@
 package com.securevault.util;
 
-import com.securevault.config.AppConfig;
+import com.securevault.config.VaultConfig;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.Locale;
-import java.util.UUID;
+import java.util.regex.Pattern;
 
 /**
- * File system utilities for safe filename sanitization, atomic staging, cleanup, and formatting.
+ * Input validation and formatting helpers for usernames, filenames, and file sizes.
  */
 public final class FileUtils {
+
+    private static final Pattern USERNAME_PATTERN = Pattern.compile("^[A-Za-z0-9_]{1," + VaultConfig.MAX_USERNAME_LENGTH + "}$");
 
     private FileUtils() {
     }
 
     /**
-     * Strips directory paths and unsafe characters to prevent path traversal and OS filename issues.
+     * Validates that a username contains only ASCII letters, digits, or underscores.
+     * Prevents path traversal when usernames are used in storage paths.
      */
-    public static String sanitizeFileName(String rawName) {
-        if (rawName == null || rawName.isBlank()) {
-            throw new IllegalArgumentException("Filename cannot be empty");
+    public static String validateUsername(String username) {
+        if (username == null || !USERNAME_PATTERN.matcher(username).matches()) {
+            throw new IllegalArgumentException(
+                    "Invalid username: must be 1-" + VaultConfig.MAX_USERNAME_LENGTH
+                    + " characters using only letters, digits, and underscores");
         }
-        // Extract only the terminal filename component across Unix and Windows separators
-        int lastForward = rawName.lastIndexOf('/');
-        int lastBack = rawName.lastIndexOf('\\');
-        int lastSep = Math.max(lastForward, lastBack);
-        String baseName = lastSep >= 0 ? rawName.substring(lastSep + 1) : rawName;
-
-        // Remove control characters and reserved OS filename characters
-        String cleaned = baseName.replaceAll("[\\x00-\\x1F<>:\"/\\\\|?*]", "_").trim();
-        if (cleaned.isEmpty() || ".".equals(cleaned) || "..".equals(cleaned)) {
-            cleaned = "received_file.bin";
-        }
-        if (cleaned.length() > AppConfig.MAX_FILENAME_LENGTH) {
-            cleaned = cleaned.substring(0, AppConfig.MAX_FILENAME_LENGTH);
-        }
-        return cleaned;
+        return username;
     }
 
     /**
-     * Creates a unique temporary staging file inside the target directory.
+     * Validates that a filename is a plain single-segment name with no path traversal or control chars.
      */
-    public static Path createTempPartFile(Path targetDir, String safeFileName) throws IOException {
-        Files.createDirectories(targetDir);
-        String tempName = "." + safeFileName + "." + UUID.randomUUID().toString().substring(0, 8) + ".part";
-        return targetDir.resolve(tempName);
-    }
-
-    /**
-     * Resolves a non-colliding destination path inside targetDir, adding (1), (2), ... if needed.
-     */
-    public static Path resolveUniqueDestination(Path targetDir, String safeFileName) throws IOException {
-        Files.createDirectories(targetDir);
-        Path candidate = targetDir.resolve(safeFileName);
-        if (!Files.exists(candidate)) {
-            return candidate;
+    public static String validateFilename(String filename) {
+        if (filename == null || filename.isBlank()) {
+            throw new IllegalArgumentException("Filename must not be empty");
         }
-
-        String stem = safeFileName;
-        String ext = "";
-        int dotIndex = safeFileName.lastIndexOf('.');
-        if (dotIndex > 0) {
-            stem = safeFileName.substring(0, dotIndex);
-            ext = safeFileName.substring(dotIndex);
+        if (filename.length() > VaultConfig.MAX_FILENAME_LENGTH) {
+            throw new IllegalArgumentException("Filename exceeds max length of " + VaultConfig.MAX_FILENAME_LENGTH);
         }
-
-        int counter = 1;
-        while (Files.exists(candidate)) {
-            candidate = targetDir.resolve(stem + " (" + counter + ")" + ext);
-            counter++;
+        if (filename.contains("/") || filename.contains("\\") || filename.contains("..")) {
+            throw new IllegalArgumentException("Invalid filename: path traversal characters are not allowed");
         }
-        return candidate;
-    }
-
-    /**
-     * Atomically promotes a verified temporary file to its final destination path.
-     */
-    public static Path promoteTempFile(Path tempFile, Path targetDir, String rawFileName) throws IOException {
-        String safeName = sanitizeFileName(rawFileName);
-        Path destination = resolveUniqueDestination(targetDir, safeName);
-        try {
-            Files.move(tempFile, destination, StandardCopyOption.ATOMIC_MOVE);
-        } catch (IOException atomicUnsupported) {
-            Files.move(tempFile, destination, StandardCopyOption.REPLACE_EXISTING);
+        if (".".equals(filename) || "..".equals(filename)) {
+            throw new IllegalArgumentException("Invalid filename");
         }
-        return destination;
-    }
-
-    /**
-     * Deletes a temporary or corrupted file without throwing if deletion fails.
-     */
-    public static void deleteQuietly(Path path) {
-        if (path == null) {
-            return;
-        }
-        try {
-            if (Files.deleteIfExists(path)) {
-                LoggerUtil.info("Cleaned up temporary/corrupted file: " + path.getFileName());
+        for (int i = 0; i < filename.length(); i++) {
+            char c = filename.charAt(i);
+            if (c < 0x20 || c == '<' || c == '>' || c == ':' || c == '"' || c == '|' || c == '?' || c == '*') {
+                throw new IllegalArgumentException("Invalid character in filename");
             }
-        } catch (IOException ex) {
-            LoggerUtil.warn("Failed to delete temporary file " + path + ": " + ex.getMessage());
         }
+        return filename;
     }
 
     /**
-     * Formats a byte count into a human-readable string (e.g., 5.24 MB).
+     * Validates that a file size is within [0, 100 MB].
      */
-    public static String formatByteSize(long bytes) {
+    public static void validateFileSize(long size) {
+        if (size < 0 || size > VaultConfig.MAX_FILE_SIZE_BYTES) {
+            throw new IllegalArgumentException(
+                    "File size must be between 0 and " + formatSize(VaultConfig.MAX_FILE_SIZE_BYTES));
+        }
+    }
+
+    public static String formatSize(long bytes) {
         if (bytes < 1024) {
             return bytes + " B";
         }
-        double value = bytes;
-        String[] units = {"KB", "MB", "GB", "TB"};
-        int unitIndex = -1;
-        while (value >= 1024.0 && unitIndex < units.length - 1) {
-            value /= 1024.0;
-            unitIndex++;
+        double kb = bytes / 1024.0;
+        if (kb < 1024) {
+            return String.format(Locale.ROOT, "%.1f KB", kb);
         }
-        return String.format(Locale.US, "%.2f %s", value, units[unitIndex]);
-    }
-
-    /**
-     * Produces a compact hex dump of the leading bytes of a file (useful for proving ciphertext entropy).
-     */
-    public static String hexPreview(Path file, int maxBytes) throws IOException {
-        int limit = Math.max(1, maxBytes);
-        byte[] buffer = new byte[limit];
-        int read;
-        try (InputStream in = Files.newInputStream(file)) {
-            read = in.readNBytes(buffer, 0, limit);
+        double mb = kb / 1024.0;
+        if (mb < 1024) {
+            return String.format(Locale.ROOT, "%.2f MB", mb);
         }
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < read; i++) {
-            if (i > 0 && i % 16 == 0) {
-                sb.append(System.lineSeparator());
-            } else if (i > 0) {
-                sb.append(' ');
-            }
-            sb.append(String.format("%02X", buffer[i]));
-        }
-        return sb.toString();
+        return String.format(Locale.ROOT, "%.2f GB", mb / 1024.0);
     }
 }
