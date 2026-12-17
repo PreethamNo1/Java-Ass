@@ -88,7 +88,7 @@ Client (Anish)                              Server
 
 ---
 
-## 15 Likely Viva Questions & Answers
+## 15  Questions & Answers
 
 1. **Why do you use hybrid encryption (AES-256-GCM + RSA-3072) instead of encrypting the whole file with RSA?**
    RSA can only encrypt small payloads (less than the key modulus minus padding) and is orders of magnitude slower than AES. Hybrid encryption uses fast AES-256-GCM for the file and RSA-OAEP only to wrap the 256-bit AES key.
