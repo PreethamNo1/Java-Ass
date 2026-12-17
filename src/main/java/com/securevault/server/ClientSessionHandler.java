@@ -37,11 +37,12 @@ public final class ClientSessionHandler implements Runnable {
     public void run() {
         String remote = String.valueOf(socket.getRemoteSocketAddress());
         try (socket) {
-            socket.setSoTimeout(VaultConfig.SOCKET_READ_TIMEOUT_MS);
             DataInputStream in = new DataInputStream(new BufferedInputStream(socket.getInputStream()));
             DataOutputStream out = new DataOutputStream(new BufferedOutputStream(socket.getOutputStream()));
 
             while (true) {
+                // Allow idle time while the user interacts with the GUI (e.g. choosing a file)
+                socket.setSoTimeout(0);
                 byte cmdCode;
                 try {
                     cmdCode = in.readByte();
@@ -49,6 +50,8 @@ public final class ClientSessionHandler implements Runnable {
                     break;
                 }
 
+                // Enforce strict read timeout while reading command payload
+                socket.setSoTimeout(VaultConfig.SOCKET_READ_TIMEOUT_MS);
                 Command cmd = Command.fromCode(cmdCode);
                 if (cmd == Command.LOGOUT) {
                     Protocol.writeStatusOk(out, "Goodbye");
