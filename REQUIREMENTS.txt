@@ -1,0 +1,20 @@
+SecureVault — System & Software Requirements
+=============================================
+
+1. Java Development Kit (JDK) 17 or higher
+   - Required tools: javac (compiler) and java (runtime)
+   - Verify installation:
+       java -version
+       javac -version
+
+2. No External Dependencies
+   - Uses only standard JDK libraries (Java Swing, java.net sockets, JCA crypto).
+   - No Maven, Gradle, JUnit, database, or third-party JARs needed.
+
+3. Network (for two-laptop Wi-Fi demo)
+   - Both laptops connected to the same Wi-Fi / LAN.
+   - Allow TCP port 9090 (or your chosen port) through Windows Defender Firewall
+     on the laptop running VaultServer.
+
+4. Git (optional)
+   - Required only if cloning from GitHub.

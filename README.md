@@ -4,6 +4,18 @@ SecureVault is a pure-Java (Java 17+, standard JDK only) client-server encrypted
 
 ---
 
+## Requirements (What Needs to Be Installed)
+
+- **Java Development Kit (JDK) 17 or higher** (`javac` and `java` on your `PATH`).
+  - Verify with `java -version` and `javac -version`.
+- **No third-party libraries, Maven, Gradle, or database required** (uses only standard JDK Swing, `java.net` sockets, and JCA cryptography).
+- **Same Wi-Fi / LAN** (for two-laptop demo) with TCP port `9090` allowed through the server laptop's firewall.
+- **Git** (optional, to clone the repository).
+
+See [REQUIREMENTS.txt](REQUIREMENTS.txt) for a quick checklist.
+
+---
+
 ## Compile & Run Commands (Plain `javac` / `java`)
 
 ### 1. Compile Everything
